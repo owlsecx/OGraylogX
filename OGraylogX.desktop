@@ -1,0 +1,13 @@
+#!/usr/bin/env xdg-open
+
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=OGraylogX
+Comment=Graylog server configuration hardening auditor (offline, read-only)
+Exec=OGraylogX
+Icon=/usr/share/icons/Owl.png
+Terminal=true
+Categories=OScan;
+Keywords=OGraylogX;owlsec;security;graylog;gelf;beats;mongodb;opensearch;ldap;oidc;tls;hardening;
+StartupNotify=true

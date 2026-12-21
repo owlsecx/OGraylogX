@@ -1,91 +1,99 @@
-# 🦉 OGraylogX
+<h1 align="center">🦉 OGraylogX</h1>
+
+<p align="center"><b>Graylog Server Configuration Hardening Auditor</b><br/>
+server.conf · graylog.yml · inputs · streams · pipelines · MongoDB · ES/OS · LDAP/OIDC · TLS · proxy</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Linux-0a0c10?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Category-OScan-blue?style=flat-square"/>
-  <img src="https://img.shields.io/badge/License-Source_by_2027-red?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Part%20of-OwlSec%20Toolkit-7b5ea7?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Version-1.0-cyan?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Category-OScan-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/License-GPL--3.0-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000"/>
 </p>
 
-> **OGraylogX** — Graylog Server Configuration Hardening Auditor
+<p align="center"><a href="https://owlsec.org"><b>owlsec.org</b></a></p>
 
 ---
 
-> ⚠️ **AUTHORISED USE ONLY** — Use only on systems you own or have explicit written permission to test. Unauthorised use is illegal.
-
----
+> ⚠️ **OFFLINE & READ-ONLY.** OGraylogX parses configuration and export files and
+> reports — it never connects to a Graylog node, MongoDB or search backend and
+> never changes anything. Secrets are masked in all output.
 
 ## 📌 Overview
 
-OGraylogX — Graylog Server Configuration Hardening Auditor. It provides stdlib properties / YAML-lite / JSON / pipeline / proxy parsers; server.conf & graylog.yml — password_secret, root hash, HTTP/TLS, trusted proxies, CORS, ES/OS hosts, MongoDB URI, SMTP, journal. Built-in demo/self-test paths and severity gates help validate detections without touching production when those flags are used.
+OGraylogX is an **offline Graylog hardening auditor**. It ships stdlib
+**properties / YAML-lite / JSON / pipeline / proxy** parsers and audits
+`server.conf` and `graylog.yml` for **`password_secret`, root password hash,
+HTTP/TLS, trusted proxies, CORS, Elasticsearch/OpenSearch hosts, MongoDB URI,
+SMTP and journal** settings. It reviews **LDAP / AD / OIDC / trusted-header
+auth**, **input / stream / pipeline / user / content-pack exports**, the
+**`/etc/graylog` tree and plugin directory modes**, and **nginx / Apache
+reverse-proxy** snippets. Secrets are masked everywhere; findings carry **CWE +
+MITRE ATT&CK** references and reports export to **TXT / Markdown / JSON / CSV /
+SARIF 2.1.0**.
 
----
+## 💭 Why I built this
+
+Graylog holds the logs — which makes its own configuration a high-value target,
+and it spreads across `server.conf`, `graylog.yml`, the Mongo URI, the search
+backend hosts, the LDAP/OIDC settings, the exported inputs and pipelines, and
+the reverse proxy in front. A shared `password_secret`, a dictionary root hash,
+an http:// search backend with embedded credentials, a world-readable config —
+each is a quiet foothold. I wanted one offline auditor that reads every one of
+those artefacts, masks the secrets so the report is safe to share, and maps the
+findings to CWE / ATT&CK with hardened templates to copy from.
 
 ## ✨ Features
 
-- Stdlib properties / YAML-lite / JSON / pipeline / proxy parsers
-- server.conf & graylog.yml — password_secret, root hash, HTTP/TLS, trusted proxies, CORS, ES/OS hosts, MongoDB URI, SMTP, journal
-- LDAP / AD / OIDC / trusted-header auth; input, stream, pipeline, user & content-pack exports; /etc/graylog tree & plugin dir modes
-- nginx / Apache reverse-proxy review; secrets masked everywhere
-- Export TXT / Markdown / JSON / CSV / SARIF 2.1.0, CWE + ATT&CK
-- Self-test --demo, CI gates --fail-on / --min-severity, templates
+- **server.conf / graylog.yml** — password_secret, root hash, HTTP/TLS, trusted proxies, CORS, ES/OS hosts, MongoDB URI, SMTP, journal
+- **Identity** — LDAP / AD / OIDC / trusted-header auth, session policy, plugin dir, version/EOL
+- **Exports** — inputs, streams, pipelines, users, content packs; embedded tokens / passwords
+- **Tree & proxy** — `/etc/graylog` tree & plugin dir modes; nginx / Apache reverse-proxy review
+- **Parsers** — stdlib properties / YAML-lite / JSON / pipeline / proxy; secrets masked everywhere
+- **Mapping** — CWE + MITRE ATT&CK, severity, remediation; hardened templates
+- **Export** — TXT / Markdown / JSON / CSV / SARIF 2.1.0
+- Self-test `--demo`, CI gates (`--fail-on` / `--min-severity`) and an interactive TUI
 
----
+## 📥 Install
 
-## ⚙️ Requirements
+```bash
+git clone https://github.com/owlsecx/OGraylogX.git
+cd OGraylogX
+pip install .           # installs the `OGraylogX` command
+# or: python3 -m ograylogx
+```
 
-- **Linux**
-- **No Python installation needed** — runs as a standalone executable
-
----
+Pure standard library — no third-party dependencies.
 
 ## 🚀 Usage
 
 ```bash
-./OGraylogX                                     # interactive menu
-./OGraylogX --scan -r /path/to/root
-./OGraylogX --demo
-./OGraylogX --help
+OGraylogX                                       # interactive TUI
+OGraylogX --server server.conf                  # audit server.conf
+OGraylogX --yml graylog.yml                      # audit graylog.yml
+OGraylogX --export inputs.json --pipeline rules.conf
+OGraylogX --proxy nginx.conf                     # reverse-proxy snippet
+OGraylogX -r /mnt/root --scan                   # discover configs under an offline root
+OGraylogX --server server.conf --format sarif -o ogx.sarif
+OGraylogX --server server.conf --fail-on high    # CI gate (exit 2)
+OGraylogX --explain OGX-004                       # explain a rule
+OGraylogX --template server                        # print a hardened template
+OGraylogX --demo                                  # built-in self-test
 ```
 
----
+## 🗂️ Project layout
+
+A Python package (`ograylogx/`): `colours`, `ui`, `config`, `severity`,
+`rules_catalog`, `finding`, `graylog_data`, `context`, `helpers`, `parsers`,
+`doc`, `checks_server`, `checks_identity`, `checks_hygiene`, `checks_exports`,
+`checks_pipeline`, `checks_proxy`, `checks_tree`, `discover`, `grade`, `audit`,
+`render`, `exporters`, `save_export`, `templates`, `demo`, `modules`, `menu`,
+`cli` and `entry_point`.
 
 ## 📦 Part of OwlSec Toolkit
 
-This tool is part of the **OwlSec** suite — a collection of 275+ security and privacy tools.
-
-🔗 [owlsec.org](https://owlsec.org)
-
----
+275+ original security and privacy tools — [owlsec.org](https://owlsec.org).
 
 ## ©️ License
 
-© 2026 Owlsec LLC. All rights reserved — source will be published by 1 January 2027.
-
-*Tools are distributed as pre-built executables until their source is published, by 1 January 2027 at the latest.*
-
----
-
-## 🔍 Verification & Transparency
-
-This tool is a pre-built executable until its source is published. These files let you see exactly what is inside it,
-without the source:
-
-- [`SBOM.cdx.json`](SBOM.cdx.json) — CycloneDX inventory: SHA-256 of this
-  binary, bundled CPython version, and every bundled library with its exact
-  version and license. Feed it to Grype, Trivy or Dependency-Track to audit
-  our dependencies for CVEs yourself.
-- [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) — the full license text
-  of every third-party component, extracted from this binary.
-
-**No telemetry, no analytics, no licence check-in.** This tool does not phone
-home. Verify that claim yourself:
-
-```bash
-sudo strace -f -e trace=network ./OGraylogX --help   # watch every network call
-firejail --net=none ./OGraylogX --help               # deny the network entirely
-```
-
-Release signing, GPL compliance and vulnerability reporting:
-[**TRUST.md**](https://github.com/owlsecx/owl-os/blob/main/TRUST.md)
+© 2026 Khaled.s.Haddad / Owlsec LLC — [GNU GPL-3.0](LICENSE).

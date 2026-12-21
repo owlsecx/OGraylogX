@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ograylogx"
+version = "1.0"
+description = "Offline, read-only Graylog server configuration hardening auditor — stdlib properties / YAML-lite / JSON / pipeline / proxy parsers for server.conf and graylog.yml; checks password_secret, root hash, HTTP/TLS, trusted proxies, CORS, ES/OS hosts, MongoDB URI, SMTP, LDAP/AD/OIDC, inputs/streams/pipelines/users exports, tree & plugin modes and nginx/Apache proxies; secrets masked, CWE + ATT&CK references and TXT/Markdown/JSON/CSV/SARIF exports"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "GPL-3.0" }
+authors = [{ name = "khaled.s.haddad" }]
+keywords = ["graylog", "siem", "log-management", "hardening", "audit", "ldap", "oidc", "tls", "sarif", "owlsec"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+    "Topic :: System :: Logging",
+]
+
+[project.urls]
+Homepage = "https://owlsec.org"
+
+[project.scripts]
+OGraylogX = "ograylogx.entry_point:main"
+
+[tool.setuptools]
+packages = ["ograylogx"]
