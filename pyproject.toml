@@ -8,7 +8,7 @@ version = "1.0"
 description = "Offline, read-only Graylog server configuration hardening auditor — stdlib properties / YAML-lite / JSON / pipeline / proxy parsers for server.conf and graylog.yml; checks password_secret, root hash, HTTP/TLS, trusted proxies, CORS, ES/OS hosts, MongoDB URI, SMTP, LDAP/AD/OIDC, inputs/streams/pipelines/users exports, tree & plugin modes and nginx/Apache proxies; secrets masked, CWE + ATT&CK references and TXT/Markdown/JSON/CSV/SARIF exports"
 readme = "README.md"
 requires-python = ">=3.8"
-license = { text = "GPL-3.0" }
+license = { text = "GPL-3.0-only" }
 authors = [{ name = "khaled.s.haddad" }]
 keywords = ["graylog", "siem", "log-management", "hardening", "audit", "ldap", "oidc", "tls", "sarif", "owlsec"]
 classifiers = [
